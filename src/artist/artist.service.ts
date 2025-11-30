@@ -1,12 +1,29 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  Inject,
+  forwardRef,
+} from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { Artist } from '../interfaces';
 import { CreateArtistDto } from './dto/create-artist.dto';
 import { UpdateArtistDto } from './dto/update-artist.dto';
+import { AlbumService } from '../album/album.service';
+import { TrackService } from '../track/track.service';
+import { FavoritesService } from '../favorites/favorites.service';
 
 @Injectable()
 export class ArtistService {
   private artists: Artist[] = [];
+
+  constructor(
+    @Inject(forwardRef(() => AlbumService))
+    private readonly albumService: AlbumService,
+    @Inject(forwardRef(() => TrackService))
+    private readonly trackService: TrackService,
+    @Inject(forwardRef(() => FavoritesService))
+    private readonly favoritesService: FavoritesService,
+  ) {}
 
   findAll(): Artist[] {
     return this.artists;
@@ -44,6 +61,13 @@ export class ArtistService {
     if (artistIndex === -1) {
       throw new NotFoundException(`Artist with ID ${id} not found`);
     }
+
+    this.favoritesService.removeArtistFromFavorites(id);
+
+    this.albumService.removeArtistReference(id);
+
+    this.trackService.removeArtistReference(id);
+
     this.artists.splice(artistIndex, 1);
   }
 }

@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsOptional,
   IsUUID,
+  ValidateIf,
 } from 'class-validator';
 
 export class CreateAlbumDto {
@@ -16,6 +17,7 @@ export class CreateAlbumDto {
   year: number;
 
   @IsOptional()
+  @ValidateIf((o) => o.artistId !== null && o.artistId !== undefined)
   @IsUUID()
   artistId: string | null;
 }

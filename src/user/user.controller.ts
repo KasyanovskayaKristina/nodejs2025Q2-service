@@ -22,17 +22,24 @@ export class UserController {
 
   @Get()
   @HttpCode(HttpStatus.OK)
-  getAllUsers(): User[] {
-    return this.userService.findAll();
+  getAllUsers(): Omit<User, 'password'>[] {
+    const users = this.userService.findAll();
+    return users.map(
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      ({ password, ...userWithoutPassword }) => userWithoutPassword,
+    );
   }
 
   @Get(':id')
   @HttpCode(HttpStatus.OK)
-  getUserById(@Param('id') id: string): User {
+  getUserById(@Param('id') id: string): Omit<User, 'password'> {
     if (!validate(id)) {
       throw new BadRequestException('userId is invalid (not uuid)');
     }
-    return this.userService.findOne(id);
+    const user = this.userService.findOne(id);
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { password, ...userWithoutPassword } = user;
+    return userWithoutPassword;
   }
 
   @Post()
