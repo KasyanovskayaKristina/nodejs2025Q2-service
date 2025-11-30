@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { Artist } from '../interfaces';
 import { CreateArtistDto } from './dto/create-artist.dto';
+import { UpdateArtistDto } from './dto/update-artist.dto';
 
 @Injectable()
 export class ArtistService {
@@ -27,5 +28,14 @@ export class ArtistService {
     };
     this.artists.push(newArtist);
     return newArtist;
+  }
+
+  update(id: string, updateArtistDto: UpdateArtistDto): Artist {
+    const artist = this.findOne(id);
+
+    artist.name = updateArtistDto.name;
+    artist.grammy = updateArtistDto.grammy;
+
+    return artist;
   }
 }

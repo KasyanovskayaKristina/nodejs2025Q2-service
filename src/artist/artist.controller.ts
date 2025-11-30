@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Put,
   Param,
   Body,
   HttpCode,
@@ -12,6 +13,7 @@ import { validate } from 'uuid';
 import { ArtistService } from './artist.service';
 import { Artist } from '../interfaces';
 import { CreateArtistDto } from './dto/create-artist.dto';
+import { UpdateArtistDto } from './dto/update-artist.dto';
 
 @Controller('artist')
 export class ArtistController {
@@ -36,5 +38,17 @@ export class ArtistController {
   @HttpCode(HttpStatus.CREATED)
   createArtist(@Body() createArtistDto: CreateArtistDto): Artist {
     return this.artistService.create(createArtistDto);
+  }
+
+  @Put(':id')
+  @HttpCode(HttpStatus.OK)
+  updateArtist(
+    @Param('id') id: string,
+    @Body() updateArtistDto: UpdateArtistDto,
+  ): Artist {
+    if (!validate(id)) {
+      throw new BadRequestException('artistId is invalid (not uuid)');
+    }
+    return this.artistService.update(id, updateArtistDto);
   }
 }
