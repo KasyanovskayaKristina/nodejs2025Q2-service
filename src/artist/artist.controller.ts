@@ -1,7 +1,9 @@
 import {
   Controller,
   Get,
+  Post,
   Param,
+  Body,
   HttpCode,
   HttpStatus,
   BadRequestException,
@@ -9,6 +11,7 @@ import {
 import { validate } from 'uuid';
 import { ArtistService } from './artist.service';
 import { Artist } from '../interfaces';
+import { CreateArtistDto } from './dto/create-artist.dto';
 
 @Controller('artist')
 export class ArtistController {
@@ -27,5 +30,11 @@ export class ArtistController {
       throw new BadRequestException('artistId is invalid (not uuid)');
     }
     return this.artistService.findOne(id);
+  }
+
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  createArtist(@Body() createArtistDto: CreateArtistDto): Artist {
+    return this.artistService.create(createArtistDto);
   }
 }

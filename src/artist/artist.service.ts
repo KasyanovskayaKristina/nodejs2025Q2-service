@@ -1,5 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { v4 as uuidv4 } from 'uuid';
 import { Artist } from '../interfaces';
+import { CreateArtistDto } from './dto/create-artist.dto';
 
 @Injectable()
 export class ArtistService {
@@ -15,5 +17,15 @@ export class ArtistService {
       throw new NotFoundException(`Artist with ID ${id} not found`);
     }
     return artist;
+  }
+
+  create(createArtistDto: CreateArtistDto): Artist {
+    const newArtist: Artist = {
+      id: uuidv4(),
+      name: createArtistDto.name,
+      grammy: createArtistDto.grammy,
+    };
+    this.artists.push(newArtist);
+    return newArtist;
   }
 }
