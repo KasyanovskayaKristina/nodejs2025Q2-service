@@ -3,7 +3,7 @@ import {
   NotFoundException,
   ForbiddenException,
 } from '@nestjs/common';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { User } from '../interfaces';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdatePasswordDto } from './dto/update-password.dto';
@@ -27,7 +27,7 @@ export class UserService {
   create(createUserDto: CreateUserDto): User {
     const now = Date.now();
     const newUser: User = {
-      id: uuidv4(),
+      id: randomUUID(),
       login: createUserDto.login,
       password: createUserDto.password,
       version: 1,

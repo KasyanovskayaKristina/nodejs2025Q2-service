@@ -4,7 +4,7 @@ import {
   Inject,
   forwardRef,
 } from '@nestjs/common';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { Track } from '../interfaces';
 import { CreateTrackDto } from './dto/create-track.dto';
 import { UpdateTrackDto } from './dto/update-track.dto';
@@ -33,7 +33,7 @@ export class TrackService {
 
   create(createTrackDto: CreateTrackDto): Track {
     const newTrack: Track = {
-      id: uuidv4(),
+      id: randomUUID(),
       name: createTrackDto.name,
       duration: createTrackDto.duration,
       artistId: createTrackDto.artistId || null,

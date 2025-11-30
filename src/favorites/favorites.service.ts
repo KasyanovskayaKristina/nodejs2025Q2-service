@@ -2,6 +2,8 @@ import {
   Injectable,
   UnprocessableEntityException,
   NotFoundException,
+  Inject,
+  forwardRef,
 } from '@nestjs/common';
 import { Favorites, Artist, Album, Track } from '../interfaces';
 import { ArtistService } from '../artist/artist.service';
@@ -23,8 +25,11 @@ export class FavoritesService {
   };
 
   constructor(
+    @Inject(forwardRef(() => ArtistService))
     private readonly artistService: ArtistService,
+    @Inject(forwardRef(() => AlbumService))
     private readonly albumService: AlbumService,
+    @Inject(forwardRef(() => TrackService))
     private readonly trackService: TrackService,
   ) {}
 
