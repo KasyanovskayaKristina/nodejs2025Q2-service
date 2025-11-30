@@ -38,4 +38,12 @@ export class ArtistService {
 
     return artist;
   }
+
+  remove(id: string): void {
+    const artistIndex = this.artists.findIndex((artist) => artist.id === id);
+    if (artistIndex === -1) {
+      throw new NotFoundException(`Artist with ID ${id} not found`);
+    }
+    this.artists.splice(artistIndex, 1);
+  }
 }

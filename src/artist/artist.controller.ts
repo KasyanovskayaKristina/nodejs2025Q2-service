@@ -3,6 +3,7 @@ import {
   Get,
   Post,
   Put,
+  Delete,
   Param,
   Body,
   HttpCode,
@@ -50,5 +51,14 @@ export class ArtistController {
       throw new BadRequestException('artistId is invalid (not uuid)');
     }
     return this.artistService.update(id, updateArtistDto);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteArtist(@Param('id') id: string): void {
+    if (!validate(id)) {
+      throw new BadRequestException('artistId is invalid (not uuid)');
+    }
+    this.artistService.remove(id);
   }
 }
