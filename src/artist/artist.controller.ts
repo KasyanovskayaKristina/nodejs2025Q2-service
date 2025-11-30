@@ -1,4 +1,12 @@
-import { Controller, Get, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  HttpCode,
+  HttpStatus,
+  BadRequestException,
+} from '@nestjs/common';
+import { validate } from 'uuid';
 import { ArtistService } from './artist.service';
 import { Artist } from '../interfaces';
 
@@ -10,5 +18,14 @@ export class ArtistController {
   @HttpCode(HttpStatus.OK)
   getAllArtists(): Artist[] {
     return this.artistService.findAll();
+  }
+
+  @Get(':id')
+  @HttpCode(HttpStatus.OK)
+  getArtistById(@Param('id') id: string): Artist {
+    if (!validate(id)) {
+      throw new BadRequestException('artistId is invalid (not uuid)');
+    }
+    return this.artistService.findOne(id);
   }
 }
